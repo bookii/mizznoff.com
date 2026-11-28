@@ -20,6 +20,7 @@
 		"astro": "7.4.13",
 		"daisyui": "5.8.2",
 		"remark-breaks": "4.0.0",
+		"remark-cjk-friendly": "2.3.4",
 		"tailwindcss": "4.3.5",
 		"zenn-content-css": "0.5.15"
 	},
