@@ -2,6 +2,7 @@
 title: VTuberシーンのデザインを底上げしたくて、時計作成ツールを制作した
 publishedAt: 2026-12-01
 tags: [VTuber, デザイン, フォントな時計]
+thumbnail: ./thumbnail.webp
 draft: true
 ---
 
