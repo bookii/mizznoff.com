@@ -3,6 +3,7 @@ import "@fontsource-variable/m-plus-2/index.css";
 import "../assets/app.css";
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
+import defaultOgImage from "../assets/images/ogp.jpg";
 import ProfileMenu from "../components/profile-menu.astro";
 
 interface Props {
@@ -13,24 +14,22 @@ interface Props {
 	article?: { publishedAt: Date };
 }
 
-const { title, description, ogImage, article } = Astro.props;
+const { title, description, ogImage = defaultOgImage, article } = Astro.props;
 const siteName = "mizznoff.com";
 const authorName = "ミズノフ";
 const documentTitle = title ? `${title} | ${siteName}` : siteName;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 // WebP の OGP 画像を表示できないサービスがあるため JPEG にする
-const ogImageUrl =
-	ogImage &&
-	new URL(
-		(await getImage({ src: ogImage, width: 1200, format: "jpg" })).src,
-		Astro.site,
-	);
+const ogImageUrl = new URL(
+	(await getImage({ src: ogImage, width: 1200, format: "jpg" })).src,
+	Astro.site,
+);
 const blogPostingJsonLd = article && {
 	"@context": "https://schema.org",
 	"@type": "BlogPosting",
 	headline: title,
 	description,
-	image: ogImageUrl?.href,
+	image: ogImageUrl.href,
 	datePublished: article.publishedAt.toISOString(),
 	author: { "@type": "Person", name: authorName, url: Astro.site?.href },
 	mainEntityOfPage: pageUrl.href,
@@ -57,11 +56,8 @@ const blogPostingJsonLdText =
 		{description && <meta property="og:description" content={description} />}
 		<meta property="og:url" content={pageUrl} />
 		<meta property="og:site_name" content={siteName} />
-		{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
-		<meta
-			name="twitter:card"
-			content={ogImageUrl ? "summary_large_image" : "summary"}
-		/>
+		<meta property="og:image" content={ogImageUrl} />
+		<meta name="twitter:card" content="summary_large_image" />
 		{blogPostingJsonLdText && (
 			<script
 				is:inline
