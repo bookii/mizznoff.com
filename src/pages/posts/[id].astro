@@ -41,6 +41,11 @@ const { Content, headings } = await render(post);
 		--c-text-link: var(--color-primary);
 	}
 
+	/* 長い URL が本文の幅を押し広げないよう、どこでも折り返せるようにする */
+	article :global(a) {
+		overflow-wrap: anywhere;
+	}
+
 	article :global(:is(h1, h2, h3, h4, h5, h6)) {
 		font-weight: bold;
 		line-height: 1.8;
