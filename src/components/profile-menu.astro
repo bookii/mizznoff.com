@@ -12,9 +12,11 @@ import avatar from "../assets/images/avatar.webp";
 	<!-- 間隔を margin ではなく padding で空けて、ホバーがアイコンからカードへ途切れずに移るようにする -->
 	<div tabindex="0" class="dropdown-content pt-2">
 		<div class="card bg-base-100 shadow w-80">
-			<div class="card-body flex space-y-1">
+			<div class="card-body flex space-y-0.5">
 				<h2 class="card-title">ミズノフ</h2>
-				<p>VTuberシーンに関することなら、なんでもやらせてください。</p>
+				<p class="leading-6 mb-1.5" style={{ "text-box-trim": "trim-both" }}>
+					VTuberシーンに関することなら、何でもやらせてください。
+				</p>
 				<ul class="space-y-3">
 					<li class="flex items-center gap-1">
 						<Mail class="size-4" />
