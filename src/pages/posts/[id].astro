@@ -18,7 +18,12 @@ const { title, publishedAt, tags, thumbnail } = post.data;
 const { Content, headings } = await render(post);
 ---
 
-<BaseLayout title={title} description={getExcerpt(post)} ogImage={thumbnail}>
+<BaseLayout
+	title={title}
+	description={getExcerpt(post)}
+	ogImage={thumbnail}
+	article={{ publishedAt }}
+>
 	<div class="grid grid-cols-1 gap-6 md:grid-cols-[8fr_3fr]">
 		<article class="znc min-w-0">
 			<header>

@@ -6,12 +6,17 @@ import { getImage } from "astro:assets";
 import ProfileMenu from "../components/profile-menu.astro";
 
 interface Props {
-	title: string;
+	/** 省略するとサイト名だけをタイトルにする（トップページ用） */
+	title?: string;
 	description?: string;
 	ogImage?: ImageMetadata;
+	article?: { publishedAt: Date };
 }
 
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage, article } = Astro.props;
+const siteName = "mizznoff.com";
+const authorName = "ミズノフ";
+const documentTitle = title ? `${title} | ${siteName}` : siteName;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 // WebP の OGP 画像を表示できないサービスがあるため JPEG にする
 const ogImageUrl =
@@ -20,6 +25,20 @@ const ogImageUrl =
 		(await getImage({ src: ogImage, width: 1200, format: "jpg" })).src,
 		Astro.site,
 	);
+const blogPostingJsonLd = article && {
+	"@context": "https://schema.org",
+	"@type": "BlogPosting",
+	headline: title,
+	description,
+	image: ogImageUrl?.href,
+	datePublished: article.publishedAt.toISOString(),
+	author: { "@type": "Person", name: authorName, url: Astro.site?.href },
+	mainEntityOfPage: pageUrl.href,
+};
+// タイトルなどに "</script>" が含まれても script 要素が途中で閉じないよう、"<" をエスケープする
+const blogPostingJsonLdText =
+	blogPostingJsonLd &&
+	JSON.stringify(blogPostingJsonLd).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
@@ -30,17 +49,26 @@ const ogImageUrl =
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		<title>{documentTitle}</title>
 		{description && <meta name="description" content={description} />}
-		<meta property="og:title" content={title} />
+		<link rel="canonical" href={pageUrl} />
+		<meta property="og:type" content={article ? "article" : "website"} />
+		<meta property="og:title" content={title ?? siteName} />
 		{description && <meta property="og:description" content={description} />}
 		<meta property="og:url" content={pageUrl} />
-		<meta property="og:site_name" content="mizznoff.com" />
+		<meta property="og:site_name" content={siteName} />
 		{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 		<meta
 			name="twitter:card"
 			content={ogImageUrl ? "summary_large_image" : "summary"}
 		/>
+		{blogPostingJsonLdText && (
+			<script
+				is:inline
+				type="application/ld+json"
+				set:html={blogPostingJsonLdText}
+			/>
+		)}
 	</head>
 	<body>
 		<header class="flex items-center justify-between">
