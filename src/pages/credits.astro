@@ -1,0 +1,73 @@
+---
+import { readFile } from "node:fs/promises";
+import BaseLayout from "../layouts/base.astro";
+
+const thirdPartyWorks = [
+	{
+		name: "M PLUS 2",
+		usage: "本文のフォント（見出しにも長文にも適していておすすめです）",
+		url: "https://github.com/coz-m/MPLUS_FONTS",
+		packageName: "@fontsource-variable/m-plus-2",
+	},
+	{
+		name: "Lucide",
+		usage: "アイコンのアセットライブラリ",
+		url: "https://lucide.dev",
+		packageName: "@lucide/astro",
+	},
+	{
+		name: "Tailwind CSS",
+		usage: "CSSの記述を楽にしてくれるフレームワーク",
+		url: "https://tailwindcss.com",
+		packageName: "tailwindcss",
+	},
+	{
+		name: "daisyUI",
+		usage: "CSSコンポーネントライブラリ",
+		url: "https://daisyui.com",
+		packageName: "daisyui",
+	},
+	{
+		name: "zenn-content-css",
+		usage: "ブログ本文のスタイル",
+		url: "https://github.com/zenn-dev/zenn-editor/tree/main/packages/zenn-content-css",
+		packageName: "zenn-content-css",
+	},
+];
+
+// パッケージ更新時に本文がずれないよう、手で転記せず node_modules の LICENSE を読む
+const worksWithLicense = await Promise.all(
+	thirdPartyWorks.map(async (work) => ({
+		...work,
+		licenseText: await readFile(
+			`node_modules/${work.packageName}/LICENSE`,
+			"utf8",
+		),
+	})),
+);
+---
+
+<BaseLayout title="Credits">
+	<div class="space-y-6">
+		<h1 class="text-3xl font-bold text-center">Credits</h1>
+		<p class="text-center">
+			mizznoff.comでは、以下のフォントやソフトウェアを使用しています。
+		</p>
+		<div class="space-y-1">
+			{worksWithLicense.map((work) => (
+				<details class="collapse collapse-arrow bg-base-100 border-base-300 border">
+					<summary class="collapse-title space-y-1">
+						<h2 class="font-semibold">{work.name}</h2>
+						<p class="text-sm leading-6">{work.usage}</p>
+					</summary>
+					<div class="collapse-content flex flex-col gap-5">
+						<a href={work.url} class="text-primary text-sm">
+							{work.url}
+						</a>
+						<pre class="whitespace-pre-wrap text-xs">{work.licenseText}</pre>
+					</div>
+				</details>
+			))}
+		</div>
+	</div>
+</BaseLayout>
