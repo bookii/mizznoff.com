@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import TableOfContents from "../../components/table-of-contents.astro";
 import TagList from "../../components/tag-list.astro";
 import BaseLayout from "../../layouts/base.astro";
+import { getExcerpt } from "../../lib/excerpt";
 import { formatDateWithDots } from "../../lib/format-date";
 import { getVisiblePostsNewestFirst } from "../../lib/posts";
 
@@ -13,11 +14,11 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, publishedAt, tags } = post.data;
+const { title, publishedAt, tags, thumbnail } = post.data;
 const { Content, headings } = await render(post);
 ---
 
-<BaseLayout title={title}>
+<BaseLayout title={title} description={getExcerpt(post)} ogImage={thumbnail}>
 	<div class="grid grid-cols-1 gap-6 md:grid-cols-[8fr_3fr]">
 		<article class="znc min-w-0">
 			<header>
