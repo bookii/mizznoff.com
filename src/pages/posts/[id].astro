@@ -2,7 +2,9 @@
 import "zenn-content-css/lib/index.css";
 import { render } from "astro:content";
 import TableOfContents from "../../components/table-of-contents.astro";
+import TagList from "../../components/tag-list.astro";
 import BaseLayout from "../../layouts/base.astro";
+import { formatDateWithDots } from "../../lib/format-date";
 import { getVisiblePostsNewestFirst } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -11,14 +13,20 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title } = post.data;
+const { title, publishedAt, tags } = post.data;
 const { Content, headings } = await render(post);
 ---
 
 <BaseLayout title={title}>
 	<div class="grid grid-cols-1 gap-6 md:grid-cols-[8fr_3fr]">
 		<article class="znc min-w-0">
-			<h1>{title}</h1>
+			<header>
+				<h1>{title}</h1>
+				<time datetime={publishedAt.toISOString()}>
+					{formatDateWithDots(publishedAt)}
+				</time>
+				<TagList tags={tags} />
+			</header>
 			<Content />
 		</article>
 		<aside class="hidden md:sticky md:top-4 md:block md:self-start">
@@ -35,5 +43,28 @@ const { Content, headings } = await render(post);
 	article :global(:is(h1, h2, h3, h4, h5, h6)) {
 		font-weight: bold;
 		line-height: 1.8;
+	}
+
+	/* zenn-content-css が h1 に付けるボーダーを、日付とタグの下へ移す */
+	header {
+		border-bottom: solid 1px var(--c-border);
+		padding-bottom: 0.625rem;
+	}
+
+	header h1 {
+		margin-top: 0;
+		border-bottom: none;
+		margin-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	/* zenn-content-css の本文用リストスタイルを打ち消す */
+	header :global(ul) {
+		margin: 0.25rem 0 0;
+		padding-left: 0;
+	}
+
+	header :global(ul > li) {
+		list-style: none;
 	}
 </style>

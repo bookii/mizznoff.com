@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { getExcerpt } from "../lib/excerpt";
 import { formatDateWithDots } from "../lib/format-date";
 import Card from "./card.astro";
+import TagList from "./tag-list.astro";
 
 interface Props {
 	post: CollectionEntry<"posts">;
@@ -24,11 +25,7 @@ const { id, data } = post;
 	>
 		{formatDateWithDots(data.publishedAt)}
 	</time>
-	<ul class="mt-1 flex shrink-0 flex-wrap gap-1">
-		{data.tags.map((tag) => (
-			<li class="badge badge-outline text-xs px-2 pb-px">#{tag}</li>
-		))}
-	</ul>
+	<TagList tags={data.tags} class="mt-1 shrink-0" />
 </Card>
 
 <script>

@@ -1,0 +1,14 @@
+---
+interface Props {
+	tags: string[];
+	class?: string;
+}
+
+const { tags, class: className } = Astro.props;
+---
+
+<ul class:list={["flex flex-wrap gap-1", className]}>
+	{tags.map((tag) => (
+		<li class="badge badge-outline text-xs px-2 pb-px">#{tag}</li>
+	))}
+</ul>
