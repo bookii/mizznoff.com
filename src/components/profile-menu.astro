@@ -32,6 +32,28 @@ import avatar from "../assets/images/avatar.webp";
 	</div>
 </div>
 
+<script>
+	const dropdown = document.querySelector<HTMLElement>(".dropdown")!;
+	const content = dropdown.querySelector(".dropdown-content")!;
+
+	// タッチ端末ではタップ後も :hover が残り続け、閉じられなくなるため
+	if (!matchMedia("(hover: hover)").matches) {
+		dropdown.classList.remove("dropdown-hover");
+	}
+
+	// iOS Safari はフォーカスできない場所をタップしてもフォーカスを外さないので、
+	// 開いている状態で始まったタップは、カードの中でなければ閉じる操作として扱う
+	let wasOpenAtPointerDown = false;
+	document.addEventListener("pointerdown", () => {
+		wasOpenAtPointerDown = dropdown.matches(":focus-within");
+	});
+	document.addEventListener("click", (event) => {
+		if (wasOpenAtPointerDown && !content.contains(event.target as Node)) {
+			(document.activeElement as HTMLElement | null)?.blur();
+		}
+	});
+</script>
+
 <style>
 	/* 行の高さではなく英字の大文字の高さで上下を詰め、アイコンと文字の中心を揃える */
 	.contact-text {
