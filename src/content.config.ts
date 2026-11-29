@@ -14,4 +14,16 @@ const posts = defineCollection({
 		}),
 });
 
-export const collections = { posts };
+const projects = defineCollection({
+	loader: glob({ base: "./src/content/projects", pattern: "*/index.yaml" }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			url: z.url(),
+			thumbnail: image().optional(),
+			order: z.number(),
+		}),
+});
+
+export const collections = { posts, projects };

@@ -6,12 +6,26 @@ interface Props {
 	href: string;
 	title: string;
 	thumbnail?: ImageMetadata;
+	class?: string;
+	titleLineCount?: 1 | 2;
 }
 
-const { href, title, thumbnail } = Astro.props;
+const {
+	href,
+	title,
+	thumbnail,
+	class: className,
+	titleLineCount = 2,
+} = Astro.props;
+
+// Tailwind はクラス名を文字列のまま探すため、行数から組み立てずに列挙する
+const titleClampClasses = {
+	1: "line-clamp-1",
+	2: "line-clamp-2 min-h-[2lh]",
+};
 ---
 
-<li class="card aspect-8/9 overflow-hidden bg-base-100 shadow">
+<li class:list={["card overflow-hidden bg-base-100 shadow", className]}>
 	<a href={href} class="flex h-full flex-col">
 		<figure class="aspect-video shrink-0 bg-base-300">
 			{thumbnail && (
@@ -19,7 +33,11 @@ const { href, title, thumbnail } = Astro.props;
 			)}
 		</figure>
 		<div class="card-body min-h-0">
-			<h3 class="card-title line-clamp-2 min-h-[2lh] shrink-0">{title}</h3>
+			<h3
+				class:list={["card-title shrink-0", titleClampClasses[titleLineCount]]}
+			>
+				{title}
+			</h3>
 			<slot />
 		</div>
 	</a>

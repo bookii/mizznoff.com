@@ -13,7 +13,12 @@ const { post } = Astro.props;
 const { id, data } = post;
 ---
 
-<Card href={`/posts/${id}/`} title={data.title} thumbnail={data.thumbnail}>
+<Card
+	href={`/posts/${id}/`}
+	title={data.title}
+	thumbnail={data.thumbnail}
+	class="aspect-8/9"
+>
 	<div class="min-h-0 flex-1" data-excerpt-area>
 		<p class="line-clamp-(--excerpt-line-count) leading-6 text-base-content/70">
 			{getExcerpt(post)}

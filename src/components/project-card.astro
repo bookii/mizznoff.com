@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Card from "./card.astro";
+
+interface Props {
+	project: CollectionEntry<"projects">;
+}
+
+const { data } = Astro.props.project;
+---
+
+<Card
+	href={data.url}
+	title={data.title}
+	thumbnail={data.thumbnail}
+	class="aspect-16/13"
+	titleLineCount={1}
+>
+	<p class="line-clamp-1 leading-6 text-base-content/70">{data.description}</p>
+</Card>
