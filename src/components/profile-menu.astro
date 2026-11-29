@@ -7,9 +7,12 @@ import avatar from "../assets/images/avatar.webp";
 	<div tabindex="0" role="button">
 		<Image src={avatar} alt="プロフィール" class="size-10 rounded-full" />
 	</div>
-	<div tabindex="0" class="dropdown-content card bg-base-100 shadow w-64">
-		<div class="card-body">
-			<p>プロフィール</p>
+	<!-- 間隔を margin ではなく padding で空けて、ホバーがアイコンからカードへ途切れずに移るようにする -->
+	<div tabindex="0" class="dropdown-content pt-2">
+		<div class="card bg-base-100 shadow w-64">
+			<div class="card-body">
+				<p>プロフィール</p>
+			</div>
 		</div>
 	</div>
 </div>
