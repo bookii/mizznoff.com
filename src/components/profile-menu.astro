@@ -1,4 +1,6 @@
 ---
+import Bird from "@lucide/astro/icons/bird";
+import Mail from "@lucide/astro/icons/mail";
 import { Image } from "astro:assets";
 import avatar from "../assets/images/avatar.webp";
 ---
@@ -9,10 +11,30 @@ import avatar from "../assets/images/avatar.webp";
 	</div>
 	<!-- 間隔を margin ではなく padding で空けて、ホバーがアイコンからカードへ途切れずに移るようにする -->
 	<div tabindex="0" class="dropdown-content pt-2">
-		<div class="card bg-base-100 shadow w-64">
-			<div class="card-body">
-				<p>プロフィール</p>
+		<div class="card bg-base-100 shadow w-80">
+			<div class="card-body flex space-y-1">
+				<h2 class="card-title">ミズノフ</h2>
+				<p>VTuberシーンに関することなら、なんでもやらせてください。</p>
+				<ul class="space-y-3">
+					<li class="flex items-center gap-1">
+						<Mail class="size-4" />
+						<span class="contact-text">mizznoff@gmail.com</span>
+					</li>
+					<li class="flex items-center gap-1">
+						<Bird class="size-4" />
+						<a href="https://x.com/mizz_noff" class="contact-text">
+							@mizz_noff
+						</a>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</div>
 </div>
+
+<style>
+	/* 行の高さではなく英字の大文字の高さで上下を詰め、アイコンと文字の中心を揃える */
+	.contact-text {
+		text-box: trim-both cap alphabetic;
+	}
+</style>
