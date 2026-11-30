@@ -10,6 +10,10 @@ export default defineConfig({
 	integrations: [sitemap()],
 	markdown: {
 		remarkPlugins: [remarkBreaks, remarkCjkFriendly],
+		remarkRehype: {
+			footnoteLabel: "脚注",
+			footnoteBackLabel: "本文に戻る",
+		},
 	},
 	vite: {
 		plugins: [tailwindcss()],

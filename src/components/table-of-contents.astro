@@ -6,7 +6,12 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
+// 脚注の見出しはスクリーンリーダー向けに自動で付くもので、本文の章ではないため目次から外す
+const footnoteHeadingSlug = "footnote-label";
+const tocHeadings = headings.filter(
+	({ depth, slug }) =>
+		(depth === 2 || depth === 3) && slug !== footnoteHeadingSlug,
+);
 ---
 
 <nav>
