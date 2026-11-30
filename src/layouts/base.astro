@@ -66,17 +66,17 @@ const blogPostingJsonLdText =
 			/>
 		)}
 	</head>
-	<body>
-		<header class="flex items-center justify-between">
+	<body class="flex min-h-svh flex-col">
+		<header class="my-4 flex items-center justify-between">
 			<a href="/" class="text-xl font-bold">
 				mizznoff.com
 			</a>
 			<ProfileMenu />
 		</header>
-		<main>
+		<main class="my-4 grow">
 			<slot />
 		</main>
-		<footer>
+		<footer class="mt-12 mb-4">
 			<p class="text-sm text-center text-base-content/70">
 				© {new Date().getFullYear()} mizznoff
 				<span aria-hidden="true" class="mx-1.5">
@@ -89,23 +89,11 @@ const blogPostingJsonLdText =
 </html>
 
 <style>
-	body {
-		font-family: "M PLUS 2 Variable", sans-serif;
-		display: flex;
-		flex-direction: column;
-		min-height: 100svh;
-	}
+	@reference "../assets/app.css";
 
 	header,
 	main,
 	footer {
-		margin: 1rem auto;
-		width: 100%;
-		max-width: 60rem;
-		padding: 0 1rem;
-	}
-
-	main {
-		flex-grow: 1;
+		@apply mx-auto w-full max-w-240 px-4;
 	}
 </style>

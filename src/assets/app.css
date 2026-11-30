@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@theme {
+	--font-sans: "M PLUS 2 Variable", sans-serif;
+}
 @plugin "daisyui" {
 	themes: false;
 }
