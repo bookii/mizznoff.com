@@ -1,5 +1,7 @@
 ---
 import { readFile } from "node:fs/promises";
+import { Image } from "astro:assets";
+import avatar from "../assets/images/avatar.webp";
 import BaseLayout from "../layouts/base.astro";
 
 const thirdPartyWorks = [
@@ -51,26 +53,39 @@ const worksWithLicense = await Promise.all(
 	title="Credits"
 	description="mizznoff.comで使用しているフォントやソフトウェア"
 >
-	<div class="space-y-6">
-		<h1 class="text-3xl font-bold text-center">Credits</h1>
-		<p class="text-center">
-			mizznoff.comでは、以下のフォントやソフトウェアを使用しています。
-		</p>
-		<div class="space-y-1">
-			{worksWithLicense.map((work) => (
-				<details class="collapse collapse-arrow bg-base-100 border-base-300 border">
-					<summary class="collapse-title space-y-1">
-						<h2 class="font-semibold">{work.name}</h2>
-						<p class="text-sm leading-6">{work.usage}</p>
-					</summary>
-					<div class="collapse-content flex flex-col gap-5">
-						<a href={work.url} class="text-primary text-sm">
-							{work.url}
-						</a>
-						<pre class="whitespace-pre-wrap text-xs">{work.licenseText}</pre>
-					</div>
-				</details>
-			))}
-		</div>
+	<div class="space-y-12 text-center">
+		<h1 class="text-3xl font-bold">Credits</h1>
+		<section class="space-y-6">
+			<h2 class="text-2xl font-bold">My Avatar</h2>
+			<div class="space-y-3">
+				<Image src={avatar} alt="" class="size-24 rounded-full mx-auto" />
+				<p>
+					作者:{" "}
+					<a href="https://x.com/mira_14gou" class="text-primary">
+						みら/14号様
+					</a>
+				</p>
+			</div>
+		</section>
+		<section class="space-y-6">
+			<h2 class="text-2xl font-bold">Licenses</h2>
+			<p>mizznoff.comでは、以下のフォントやソフトウェアを使用しています。</p>
+			<div class="space-y-1 text-left">
+				{worksWithLicense.map((work) => (
+					<details class="collapse collapse-arrow bg-base-100 border-base-300 border">
+						<summary class="collapse-title space-y-1">
+							<h3 class="font-semibold">{work.name}</h3>
+							<p class="text-sm leading-6">{work.usage}</p>
+						</summary>
+						<div class="collapse-content flex flex-col gap-5">
+							<a href={work.url} class="text-primary text-sm">
+								{work.url}
+							</a>
+							<pre class="whitespace-pre-wrap text-xs">{work.licenseText}</pre>
+						</div>
+					</details>
+				))}
+			</div>
+		</section>
 	</div>
 </BaseLayout>
