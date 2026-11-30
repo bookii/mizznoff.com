@@ -9,11 +9,6 @@ interface Props {
 const { data } = Astro.props.project;
 ---
 
-<Card
-	href={data.url}
-	title={data.title}
-	thumbnail={data.thumbnail}
-	titleLineCount={1}
->
+<Card href={data.url} title={data.title} thumbnail={data.thumbnail}>
 	<p class="line-clamp-2 leading-6 text-base-content/70">{data.description}</p>
 </Card>

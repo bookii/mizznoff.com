@@ -8,18 +8,11 @@ interface Props {
 	href?: string;
 	title: string;
 	thumbnail?: ImageMetadata;
-	titleLineCount?: 1 | 2;
 }
 
-const { href, title, thumbnail, titleLineCount = 2 } = Astro.props;
+const { href, title, thumbnail } = Astro.props;
 const Container = href ? "a" : "div";
 const isExternalLink = href !== undefined && /^https?:\/\//.test(href);
-
-// Tailwind はクラス名を文字列のまま探すため、行数から組み立てずに列挙する
-const titleClampClasses = {
-	1: "line-clamp-1",
-	2: "line-clamp-2 min-h-[2lh]",
-};
 ---
 
 <li class="card overflow-hidden bg-base-100 shadow">
@@ -31,7 +24,7 @@ const titleClampClasses = {
 		</figure>
 		<div class="card-body">
 			<h3 class="card-title gap-1.5">
-				<span class:list={[titleClampClasses[titleLineCount]]}>{title}</span>
+				<span>{title}</span>
 				{isExternalLink && <SquareArrowUpRightExit class="size-4 mt-[0.2em]" />}
 			</h3>
 			<slot />
