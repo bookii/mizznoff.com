@@ -1,5 +1,6 @@
 ---
 import { readFile } from "node:fs/promises";
+import SquareArrowUpRightExit from "@lucide/astro/icons/square-arrow-up-right-exit";
 import { Image } from "astro:assets";
 import avatar from "../assets/images/avatar.webp";
 import BaseLayout from "../layouts/base.astro";
@@ -60,9 +61,13 @@ const worksWithLicense = await Promise.all(
 			<div class="space-y-3">
 				<Image src={avatar} alt="" class="size-24 rounded-full mx-auto" />
 				<p>
-					作者:{" "}
-					<a href="https://x.com/mira_14gou" class="text-primary">
-						みら/14号様
+					作者 -{" "}
+					<a
+						href="https://x.com/mira_14gou"
+						class="text-primary inline-flex items-center gap-1"
+					>
+						<span class="text-box-cap">みら/14号様</span>
+						<SquareArrowUpRightExit class="size-4 mt-0.5" />
 					</a>
 				</p>
 			</div>

@@ -36,3 +36,8 @@
 	--depth: 0;
 	--noise: 0;
 }
+
+/* 行の高さではなく英字の大文字の高さで上下を詰め、アイコンと文字の中心を揃える */
+@utility text-box-cap {
+	text-box: trim-both cap alphabetic;
+}
