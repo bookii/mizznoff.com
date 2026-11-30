@@ -22,8 +22,18 @@ const projects = defineCollection({
 			description: z.string(),
 			url: z.url(),
 			thumbnail: image().optional(),
-			order: z.number(),
+			descendingOrder: z.number(),
 		}),
 });
 
-export const collections = { posts, projects };
+const works = defineCollection({
+	loader: glob({ base: "./src/content/works", pattern: "*/index.yaml" }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			thumbnail: image(),
+			descendingOrder: z.number(),
+		}),
+});
+
+export const collections = { posts, projects, works };

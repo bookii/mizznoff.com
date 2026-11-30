@@ -2,4 +2,4 @@ title: THISコメ
 description: 拾いたいコメントを画像化してOBSに貼れるChrome拡張
 url: https://chromewebstore.google.com/detail/gjefcphbibffcnfoagenijdpkmccapki
 thumbnail: ./thumbnail.webp
-order: 3
+descendingOrder: 2

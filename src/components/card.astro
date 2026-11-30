@@ -3,13 +3,15 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
 interface Props {
-	href: string;
+	/** 省略するとリンクのないカードになる */
+	href?: string;
 	title: string;
 	thumbnail?: ImageMetadata;
 	titleLineCount?: 1 | 2;
 }
 
 const { href, title, thumbnail, titleLineCount = 2 } = Astro.props;
+const Container = href ? "a" : "div";
 
 // Tailwind はクラス名を文字列のまま探すため、行数から組み立てずに列挙する
 const titleClampClasses = {
@@ -19,7 +21,7 @@ const titleClampClasses = {
 ---
 
 <li class="card overflow-hidden bg-base-100 shadow">
-	<a href={href} class="flex h-full flex-col">
+	<Container href={href} class="flex h-full flex-col">
 		<figure class="aspect-video shrink-0 bg-base-300">
 			{thumbnail && (
 				<Image src={thumbnail} alt="" class="size-full object-cover" />
@@ -31,5 +33,5 @@ const titleClampClasses = {
 			</h3>
 			<slot />
 		</div>
-	</a>
+	</Container>
 </li>

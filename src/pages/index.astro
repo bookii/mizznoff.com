@@ -2,17 +2,23 @@
 import CardGrid from "../components/card-grid.astro";
 import PostCard from "../components/post-card.astro";
 import ProjectCard from "../components/project-card.astro";
+import WorkCard from "../components/work-card.astro";
 import BaseLayout from "../layouts/base.astro";
 import { getVisiblePostsNewestFirst } from "../lib/posts";
 import { getProjectsInOrder } from "../lib/projects";
+import { getWorksInOrder } from "../lib/works";
 
 const cardCountPerSection = 2;
+const workCardCount = 4;
 const allPosts = await getVisiblePostsNewestFirst();
 const allProjects = await getProjectsInOrder();
+const allWorks = await getWorksInOrder();
 const posts = allPosts.slice(0, cardCountPerSection);
 const projects = allProjects.slice(0, cardCountPerSection);
+const works = allWorks.slice(0, workCardCount);
 const hasMorePosts = allPosts.length > cardCountPerSection;
 const hasMoreProjects = allProjects.length > cardCountPerSection;
+const hasMoreWorks = allWorks.length > workCardCount;
 ---
 
 <BaseLayout description="VTuberシーンに関することなら何でもやりたいクリエイターです">
@@ -40,6 +46,19 @@ const hasMoreProjects = allProjects.length > cardCountPerSection;
 			{hasMoreProjects && (
 				<p class="text-center text-sm pt-4">
 					<a href="/projects/">もっと見る →</a>
+				</p>
+			)}
+		</section>
+		<section>
+			<h2 class="text-3xl font-bold text-center pb-6">Client Works</h2>
+			<CardGrid>
+				{works.map((work) => (
+					<WorkCard work={work} />
+				))}
+			</CardGrid>
+			{hasMoreWorks && (
+				<p class="text-center text-sm pt-4">
+					<a href="/works/">もっと見る →</a>
 				</p>
 			)}
 		</section>

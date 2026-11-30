@@ -1,0 +1,19 @@
+---
+import CardGrid from "../../components/card-grid.astro";
+import WorkCard from "../../components/work-card.astro";
+import BaseLayout from "../../layouts/base.astro";
+import { getWorksInOrder } from "../../lib/works";
+
+const works = await getWorksInOrder();
+
+// TODO: BaseLayout に description を渡す
+---
+
+<BaseLayout title="Client Works">
+	<h1 class="text-3xl font-bold text-center pb-6">Client Works</h1>
+	<CardGrid>
+		{works.map((work) => (
+			<WorkCard work={work} />
+		))}
+	</CardGrid>
+</BaseLayout>

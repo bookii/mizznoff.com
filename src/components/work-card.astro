@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Card from "./card.astro";
+
+interface Props {
+	work: CollectionEntry<"works">;
+}
+
+const { data } = Astro.props.work;
+---
+
+<Card title={data.title} thumbnail={data.thumbnail} titleLineCount={1} />
