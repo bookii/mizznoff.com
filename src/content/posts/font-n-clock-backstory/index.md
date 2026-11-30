@@ -3,7 +3,6 @@ title: VTuberシーンのデザインを底上げしたくて、時計作成ツ�
 publishedAt: 2026-12-01
 tags: [VTuber, デザイン, OBS]
 thumbnail: ./thumbnail.webp
-draft: true
 ---
 
 ## はじめに
