@@ -1,6 +1,7 @@
 ---
 import Bird from "@lucide/astro/icons/bird";
 import Mail from "@lucide/astro/icons/mail";
+import SquareArrowUpRightExit from "@lucide/astro/icons/square-arrow-up-right-exit";
 import { Image } from "astro:assets";
 import avatar from "../assets/images/avatar.webp";
 ---
@@ -24,8 +25,12 @@ import avatar from "../assets/images/avatar.webp";
 					</li>
 					<li class="flex items-center gap-1">
 						<Bird class="size-4" />
-						<a href="https://x.com/mizz_noff" class="contact-text">
-							@mizz_noff
+						<a
+							href="https://x.com/mizz_noff"
+							class="inline-flex items-center gap-1"
+						>
+							<span class="contact-text">@mizz_noff</span>
+							<SquareArrowUpRightExit class="size-3 mt-[0.1em]" />
 						</a>
 					</li>
 				</ul>
