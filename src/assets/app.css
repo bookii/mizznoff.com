@@ -41,3 +41,11 @@
 @utility text-box-cap {
 	text-box: trim-both cap alphabetic;
 }
+
+/* 全体だと 111KB あるため、「作者 - みら/14号様」の文字だけに絞っている。ほかの文字を使うときは元のフォントから作り直す */
+@font-face {
+	font-family: "x8y12pxDenkiChip";
+	src: url("./fonts/x8y12pxDenkiChip/x8y12pxDenkiChip-subset.woff2")
+		format("woff2");
+	font-display: swap;
+}

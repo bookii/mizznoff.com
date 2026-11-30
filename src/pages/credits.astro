@@ -10,42 +10,45 @@ const thirdPartyWorks = [
 		name: "M PLUS 2",
 		usage: "本文のフォント（見出しにも長文にも適していておすすめです）",
 		url: "https://github.com/coz-m/MPLUS_FONTS",
-		packageName: "@fontsource-variable/m-plus-2",
+		licensePath: "node_modules/@fontsource-variable/m-plus-2/LICENSE",
+	},
+	{
+		name: "でんきチップ",
+		usage: "とある部分に使用しているピクセルフォント",
+		url: "https://github.com/hicchicc/x8y12pxDenkiChip",
+		licensePath: "src/assets/fonts/x8y12pxDenkiChip/OFL.txt",
 	},
 	{
 		name: "Lucide",
 		usage: "アイコンのアセットライブラリ",
 		url: "https://lucide.dev",
-		packageName: "@lucide/astro",
+		licensePath: "node_modules/@lucide/astro/LICENSE",
 	},
 	{
 		name: "Tailwind CSS",
 		usage: "CSSの記述を楽にしてくれるフレームワーク",
 		url: "https://tailwindcss.com",
-		packageName: "tailwindcss",
+		licensePath: "node_modules/tailwindcss/LICENSE",
 	},
 	{
 		name: "daisyUI",
 		usage: "CSSコンポーネントライブラリ",
 		url: "https://daisyui.com",
-		packageName: "daisyui",
+		licensePath: "node_modules/daisyui/LICENSE",
 	},
 	{
 		name: "zenn-content-css",
 		usage: "ブログ本文のスタイル",
 		url: "https://github.com/zenn-dev/zenn-editor/tree/main/packages/zenn-content-css",
-		packageName: "zenn-content-css",
+		licensePath: "node_modules/zenn-content-css/LICENSE",
 	},
 ];
 
-// パッケージ更新時に本文がずれないよう、手で転記せず node_modules の LICENSE を読む
+// パッケージ更新時に本文がずれないよう、手で転記せず配布物に含まれるライセンスファイルを読む
 const worksWithLicense = await Promise.all(
 	thirdPartyWorks.map(async (work) => ({
 		...work,
-		licenseText: await readFile(
-			`node_modules/${work.packageName}/LICENSE`,
-			"utf8",
-		),
+		licenseText: await readFile(work.licensePath, "utf8"),
 	})),
 );
 ---
@@ -60,14 +63,14 @@ const worksWithLicense = await Promise.all(
 			<h2 class="text-2xl font-bold">My Avatar</h2>
 			<div class="space-y-3">
 				<Image src={avatar} alt="" class="size-24 rounded-full mx-auto" />
-				<p>
+				<p class="font-['x8y12pxDenkiChip'] text-xl">
 					作者 -{" "}
 					<a
 						href="https://x.com/mira_14gou"
 						class="text-primary inline-flex items-center gap-1"
 					>
 						<span class="text-box-cap">みら/14号様</span>
-						<SquareArrowUpRightExit class="size-4 mt-0.5" />
+						<SquareArrowUpRightExit class="size-4" />
 					</a>
 				</p>
 			</div>
