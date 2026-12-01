@@ -10,7 +10,7 @@ thumbnail: ./thumbnail.webp
 2026年9月に「フォントな時計」というOBSプラグインをリリースしました。
 PCにインストールされたフォントで時計素材を作成できるという、VTuberシーンにありそうでなかったツールとなっています。
 
-<video src="/videos/font-n-clock-intro.webm" controls playsinline preload="auto"></video>
+<video src="/videos/font-n-clock-intro.webm" poster="/videos/font-n-clock-intro-thumbnail.webp" controls playsinline preload="auto"></video>
 
 ちなみにフリーソフトなので、気になった方は↓からダウンロードしてみてください。
 https://obsproject.com/forum/resources/2680/
